@@ -100,7 +100,7 @@ export function PortfolioTabs({
       role="tablist"
       aria-label={t(UI.workTabsAria, locale)}
       onKeyDown={onKeyDown}
-      className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 mb-6 sm:mb-8"
+      className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0"
     >
       {TABS.map((item, i) => {
         const active = tab === item.id;
