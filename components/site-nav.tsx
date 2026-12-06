@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
@@ -19,50 +18,7 @@ function pillClass(active: boolean) {
 
 export function SiteNav({ current }: { current?: "work" | "saas" } = {}) {
   const { locale } = useLocale();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuId = useId();
-  const titleId = useId();
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
   const workHref = current === "saas" ? "/#portfolio" : "#portfolio";
-
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        return;
-      }
-      if (event.key !== "Tab" || !sheetRef.current) return;
-      const focusable = sheetRef.current.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
-      );
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", onKey);
-    sheetRef.current
-      ?.querySelector<HTMLElement>("[data-sheet-initial-focus]")
-      ?.focus();
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.removeEventListener("keydown", onKey);
-      menuButtonRef.current?.focus();
-    };
-  }, [menuOpen]);
 
   return (
     <nav
@@ -83,103 +39,21 @@ export function SiteNav({ current }: { current?: "work" | "saas" } = {}) {
           </span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden min-[420px]:flex items-center gap-1 sm:gap-2">
-            <a href={workHref} className={pillClass(false)}>
-              {t(UI.workNav, locale)}
-            </a>
-            <Link
-              href="/saas"
-              className={pillClass(current === "saas")}
-              aria-current={current === "saas" ? "page" : undefined}
-            >
-              {t(UI.tabSaas, locale)}
-            </Link>
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className={pillClass(false)}
-            >
-              {t(UI.contact, locale)}
-            </a>
-          </div>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={`min-[420px]:hidden ${pillClass(menuOpen)}`}
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-            aria-haspopup="dialog"
-            onClick={() => setMenuOpen((open) => !open)}
+          <a href={workHref} className={pillClass(false)}>
+            {t(UI.workNav, locale)}
+          </a>
+          <Link
+            href="/saas"
+            className={pillClass(current === "saas")}
+            aria-current={current === "saas" ? "page" : undefined}
           >
-            {t(UI.menu, locale)}
-          </button>
+            {t(UI.tabSaas, locale)}
+          </Link>
+          <a href={`mailto:${SUPPORT_EMAIL}`} className={pillClass(false)}>
+            {t(UI.contact, locale)}
+          </a>
         </div>
       </div>
-
-      {menuOpen ? (
-        <div className="site-menu-root min-[420px]:hidden">
-          <button
-            type="button"
-            className="site-menu-backdrop"
-            aria-label={t(UI.closeMenu, locale)}
-            onClick={() => setMenuOpen(false)}
-          />
-          <div
-            ref={sheetRef}
-            id={menuId}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            aria-label={t(UI.menuAria, locale)}
-            className="site-menu-sheet liquid-glass"
-          >
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <p
-                id={titleId}
-                className="site-menu-title text-sm tracking-tight font-medium"
-              >
-                {t(UI.menuAria, locale)}
-              </p>
-              <button
-                type="button"
-                data-sheet-initial-focus
-                onClick={() => setMenuOpen(false)}
-                className="site-menu-close rounded-full px-3 py-2 text-sm font-medium min-h-10 text-white/90 hover:text-white hover:bg-white/[0.06] transition-colors"
-              >
-                {t(UI.closeMenu, locale)}
-              </button>
-            </div>
-            <ul className="flex flex-col gap-1">
-              <li>
-                <a
-                  href={workHref}
-                  className={`w-full justify-between ${pillClass(false)} rounded-2xl px-4`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t(UI.workNav, locale)}
-                </a>
-              </li>
-              <li>
-                <Link
-                  href="/saas"
-                  className={`w-full justify-between ${pillClass(current === "saas")} rounded-2xl px-4`}
-                  aria-current={current === "saas" ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t(UI.tabSaas, locale)}
-                </Link>
-              </li>
-              <li className="site-menu-saas-row">
-                <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
-                  className={`w-full justify-between ${pillClass(false)} rounded-2xl px-4`}
-                >
-                  {t(UI.contact, locale)}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      ) : null}
     </nav>
   );
 }
