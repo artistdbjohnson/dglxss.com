@@ -75,6 +75,8 @@ export const UI = {
   groupHealthCare: { en: "Health care", pt: "Saúde" },
   groupCreative: { en: "Creative", pt: "Criativo" },
   groupSports: { en: "Sports", pt: "Desporto" },
+  buildCountOne: { en: "1 build", pt: "1 trabalho" },
+  buildCountMany: { en: "{n} builds", pt: "{n} trabalhos" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {

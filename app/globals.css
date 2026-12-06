@@ -657,6 +657,21 @@
   }
 }
 
+
+/* Web Builds category accordion: height, not display, so close/open can animate. */
+.web-group-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.web-group-panel.is-open {
+  grid-template-rows: 1fr;
+}
+.web-group-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
