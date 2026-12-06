@@ -180,6 +180,12 @@ const SURFACES: Record<string, CaseSurface> = {
     mist: "#e8eef4",
     motif: "wing",
   },
+  "bart-and-willie": {
+    ink: "#e4cc00",
+    paper: "#0c1810",
+    mist: "#e8f3ea",
+    motif: "canopy",
+  },
   txdiepflap: {
     ink: "#e07aa4",
     paper: "#1a1016",

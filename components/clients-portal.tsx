@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
 import { ArrowLeft, Check, Copy } from "lucide-react";
@@ -151,7 +150,6 @@ export function ClientsPortal() {
             <span className="liquid-glass rounded-full px-2.5 py-1 text-[11px] font-medium text-white/70">
               {t(UI.forClients, locale)}
             </span>
-            <LanguageSwitch />
           </div>
         </header>
         <div className="flex-1 flex flex-col justify-center px-5 sm:px-8 py-12 max-w-3xl mx-auto w-full">
@@ -326,7 +324,6 @@ function Wizard({
             dglxss
           </Link>
           <div className="flex items-center gap-3">
-            <LanguageSwitch />
             <button
               type="button"
               onClick={onStartOver}

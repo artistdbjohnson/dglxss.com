@@ -186,6 +186,7 @@ export const LEGACY_CASES: PortfolioProject[] = [
     kind: ["web"],
     year: "2026",
     status: "shipped",
+    featured: true,
     external: "https://txdiepflap.vercel.app/",
     original: "https://txdiepflap.com/",
     sections: [
@@ -217,6 +218,7 @@ export const LEGACY_CASES: PortfolioProject[] = [
     kind: ["web"],
     year: "2026",
     status: "shipped",
+    featured: true,
     external: "https://seanfalyon.vercel.app/",
     original: "https://www.seanfalyon.com/",
     sections: [

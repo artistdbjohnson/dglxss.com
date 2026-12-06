@@ -3,8 +3,8 @@ import { LocaleShell } from "@/components/locale-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "what dreams may come true — built by dglxss",
-  description: "Product design portfolio by dglxss.",
+  title: "dglxss — a few builds, ready to work",
+  description: "Digital artist and web designer. A few sites I've built, and I'm ready to work.",
 };
 
 export default function RootLayout({

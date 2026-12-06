@@ -1,0 +1,18 @@
+import type { PortfolioProject, PortfolioTabId } from "./portfolio";
+import { BART_AND_WILLIE } from "./bart-and-willie-case";
+import { RECENT_CASES } from "./recent-cases";
+import { LEGACY_CASES } from "./legacy-cases";
+
+/** Full catalog. Hidden cases stay here so they can be featured again later. */
+export const PROJECTS: PortfolioProject[] = [
+  BART_AND_WILLIE,
+  ...RECENT_CASES,
+  ...LEGACY_CASES,
+];
+
+export function projectsForTab(tab: PortfolioTabId): PortfolioProject[] {
+  if (tab === "work") {
+    return PROJECTS.filter((p) => p.status === "shipped");
+  }
+  return PROJECTS.filter((p) => p.status === "in-progress");
+}

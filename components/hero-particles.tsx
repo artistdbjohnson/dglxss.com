@@ -87,8 +87,8 @@ export function HeroParticles({
       const aspect = w / Math.max(h, 1);
       const desktop = w >= 900;
 
-      const mul = desktop ? 3.15 : 2.4;
-      const cap = desktop ? 900 : 420;
+      const mul = desktop ? 2.2 : 1.55;
+      const cap = desktop ? 520 : 220;
       const base = Math.floor(Math.sqrt(area) * mul * density);
       const count = Math.min(cap, Math.max(90, base));
       const cover = Math.hypot(w * 0.5, h * 0.5) * 1.12;
@@ -259,13 +259,13 @@ export function HeroParticles({
     };
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth || window.innerWidth;
       h = canvas.clientHeight || window.innerHeight;
       if (w < 2 || h < 2) {
         w = window.innerWidth;
         h = window.innerHeight;
       }
+      dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -292,6 +292,21 @@ export function HeroParticles({
       }
     };
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+        return;
+      }
+      if (!reduceMotion && running && rafRef.current === null) {
+        lastNow = performance.now();
+        rafRef.current = requestAnimationFrame(loop);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     if (reduceMotion) {
       paint(performance.now());
     } else {
@@ -302,6 +317,7 @@ export function HeroParticles({
       running = false;
       ro.disconnect();
       window.removeEventListener("scroll", readScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, [density, dim, splitOnScroll]);

@@ -62,6 +62,18 @@ export const UI = {
     en: "built by dglxss",
     pt: "feito por dglxss",
   },
+  heroLine: {
+    en: "Digital artist and web designer. A few builds so far. Ready to work.",
+    pt: "Artista digital e web designer. Alguns sites feitos. Pronto a trabalhar.",
+  },
+  aboutLine: {
+    en: "I'm early in this. I've built a few sites, and I'd like to build yours.",
+    pt: "Estou no início. Já fiz alguns sites, e gostava de fazer o teu.",
+  },
+  contact: { en: "Say hello", pt: "Dizer olá" },
+  workNav: { en: "Work", pt: "Trabalho" },
+  eyebrowBuilds: { en: "Work", pt: "Trabalho" },
+  buildsTitle: { en: "A few builds", pt: "Alguns sites" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {

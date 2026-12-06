@@ -7,8 +7,6 @@
 import type { Localized, Locale } from "@/lib/locale";
 import { pick } from "@/lib/locale";
 import { PORTFOLIO_TAB_COPY, UI, t, type UiDict } from "@/lib/ui-strings";
-import { RECENT_CASES } from "@/lib/recent-cases";
-import { LEGACY_CASES } from "@/lib/legacy-cases";
 
 export type ProjectKind = "web" | "saas" | "hardware" | "product";
 
@@ -19,6 +17,8 @@ export type PortfolioProject = {
   kind: ProjectKind[];
   year: string;
   status: "shipped" | "in-progress";
+  /** When true, the case can appear on the slim home page. Missing or false keeps the data but hides it. */
+  featured?: boolean;
   buildId?: string;
   external?: string;
   original?: string;
@@ -70,13 +70,4 @@ export function projectSections(
     title: sectionTitle(s, locale),
     body: sectionBody(s, locale),
   }));
-}
-
-export const PROJECTS: PortfolioProject[] = [...RECENT_CASES, ...LEGACY_CASES];
-
-export function projectsForTab(tab: PortfolioTabId): PortfolioProject[] {
-  if (tab === "work") {
-    return PROJECTS.filter((p) => p.status === "shipped");
-  }
-  return PROJECTS.filter((p) => p.status === "in-progress");
 }

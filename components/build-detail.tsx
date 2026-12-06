@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale } from "@/lib/locale";
 import {
   projectLine,
@@ -38,13 +37,12 @@ export function BuildDetail({ project }: { project: PortfolioProject }) {
       <div className="w-full max-w-lg lg:max-w-xl flex flex-col max-h-[min(92dvh,760px)]">
         <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
           <Link
-            href="/#in-progress"
+            href="/"
             className="inline-flex items-center gap-2 text-sm text-white/55 hover:text-white transition-colors min-h-9 self-start"
           >
             <ArrowLeft size={15} />
             {locale === "pt" ? "Voltar ao estúdio" : "Back to studio"}
           </Link>
-          <LanguageSwitch />
         </div>
 
         <p className="text-[0.625rem] sm:text-[0.6875rem] font-medium tracking-[0.18em] uppercase text-white/40 mb-1.5">

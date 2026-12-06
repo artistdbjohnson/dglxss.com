@@ -3,8 +3,8 @@ import { AboutTitle } from "@/components/about-title";
 import { AboutNav } from "@/components/about-nav";
 
 export const metadata = {
-  title: "dglxss — maker",
-  description: "maker",
+  title: "dglxss — about",
+  description: "I'm early in this. I've built a few sites, and I'd like to build yours.",
 };
 
 export default function AboutPage() {

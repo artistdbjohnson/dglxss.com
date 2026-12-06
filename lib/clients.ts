@@ -46,7 +46,7 @@ export type PortalPath = {
   steps: PortalStep[];
 };
 
-export const SUPPORT_EMAIL = "hello@dglxss.com";
+export { SUPPORT_EMAIL } from "./contact";
 
 export const DNS = {
   aRecord: "76.76.21.21",

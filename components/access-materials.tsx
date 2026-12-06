@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
 import { ArrowUpRight, X } from "lucide-react";
@@ -30,7 +29,7 @@ export function AccessMaterials() {
   }, []);
 
   const close = useCallback(() => {
-    router.push("/#in-progress");
+    router.push("/");
   }, [router]);
 
   useEffect(() => {
@@ -114,7 +113,6 @@ export function AccessMaterials() {
               </p>
             </div>
             <div className="shrink-0 flex items-center gap-2">
-              <LanguageSwitch />
               <button
                 type="button"
                 onClick={close}

@@ -1,4 +1,4 @@
-import { PROJECTS } from "@/lib/portfolio";
+import { PROJECTS } from "@/lib/projects";
 import { notFound } from "next/navigation";
 import { BuildDetail } from "@/components/build-detail";
 

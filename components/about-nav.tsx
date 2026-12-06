@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export function AboutNav() {
   const { locale } = useLocale();
@@ -22,14 +22,19 @@ export function AboutNav() {
             dglxss
           </span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/"
             className="rounded-full px-3.5 sm:px-4 py-2 text-[0.8125rem] sm:text-sm font-medium min-h-10 inline-flex items-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
           >
             {t(UI.home, locale)}
           </Link>
-          <LanguageSwitch />
+          <a
+            href={`mailto:${SUPPORT_EMAIL}`}
+            className="rounded-full px-3.5 sm:px-4 py-2 text-[0.8125rem] sm:text-sm font-medium min-h-10 inline-flex items-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
+          >
+            {t(UI.contact, locale)}
+          </a>
         </div>
       </div>
     </nav>
