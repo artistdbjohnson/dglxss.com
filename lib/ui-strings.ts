@@ -109,6 +109,7 @@ export const UI = {
   },
   statusPrototype: { en: "Prototype", pt: "Protótipo" },
   linkComingSoon: { en: "Link coming soon", pt: "Ligação em breve" },
+  openClipindex: { en: "Open ClipIndex", pt: "Abrir ClipIndex" },
   menu: { en: "Menu", pt: "Menu" },
   menuAria: { en: "Site menu", pt: "Menu do site" },
   closeMenu: { en: "Close menu", pt: "Fechar menu" },

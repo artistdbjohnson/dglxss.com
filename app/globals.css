@@ -856,6 +856,12 @@ button:focus-visible,
   background: none;
 }
 
+.saas-cta:focus-visible {
+  color: #fff;
+  outline: 1px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
 .saas-cta-pending {
   margin: 1rem 0 0;
   font-family: var(--font-mono);

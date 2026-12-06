@@ -34,9 +34,10 @@ export function ClipindexCard() {
           <a
             href={CLIPINDEX_URL}
             className="saas-cta"
+            target="_blank"
             rel="noopener noreferrer"
           >
-            ClipIndex
+            {t(UI.openClipindex, locale)}
           </a>
         ) : (
           <p className="saas-cta-pending">{t(UI.linkComingSoon, locale)}</p>

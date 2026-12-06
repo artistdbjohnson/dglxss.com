@@ -3,7 +3,7 @@
  * CLIPINDEX_URL is the single switch for the ClipIndex CTA.
  * Null renders a disabled "Link coming soon" state — never a dead href.
  */
-export const CLIPINDEX_URL: string | null = null;
+export const CLIPINDEX_URL: string | null = "https://clipindex-eight.vercel.app";
 
 export type SaasStatus = "prototype";
 
