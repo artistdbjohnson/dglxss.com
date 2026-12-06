@@ -74,6 +74,44 @@ export const UI = {
   workNav: { en: "Work", pt: "Trabalho" },
   eyebrowBuilds: { en: "Work", pt: "Trabalho" },
   buildsTitle: { en: "A few builds", pt: "Alguns sites" },
+  // PT strings below are first-pass pt-PT drafts — flag for a native pass.
+  // The live slim site hides the EN|PT toggle; these ship for when it returns.
+  tabSaas: { en: "SaaS", pt: "SaaS" },
+  saasIntro: {
+    en: "Software products from the studio.",
+    pt: "Produtos de software do estúdio.",
+  },
+  saasIndexAria: {
+    en: "Studio software products",
+    pt: "Produtos de software do estúdio",
+  },
+  clipindexLine: {
+    en: "A daily price index for creator-clipping campaigns.",
+    pt: "Um índice diário de preços para campanhas de clipping de criadores.",
+  },
+  clipindexTracksLabel: { en: "It tracks", pt: "Acompanha" },
+  clipindexTrackPay: {
+    en: "Pay per 1,000 views, by platform",
+    pt: "Pagamento por mil visualizações, por plataforma",
+  },
+  clipindexTrackBudget: { en: "Budget left", pt: "Orçamento restante" },
+  clipindexTrackDry: {
+    en: "When the budget runs dry",
+    pt: "Quando o orçamento se esgota",
+  },
+  ledgerHeadPlatform: { en: "Platform", pt: "Plataforma" },
+  ledgerHeadRate: { en: "Per 1,000 views", pt: "Por mil visualizações" },
+  ledgerHeadBudget: { en: "Budget left", pt: "Orçamento restante" },
+  ledgerHeadDry: { en: "Runs dry", pt: "Esgota em" },
+  clipindexBuilt: {
+    en: "Built agent-first, with an API and MCP tools.",
+    pt: "Feito primeiro para agentes, com uma API e ferramentas MCP.",
+  },
+  statusPrototype: { en: "Prototype", pt: "Protótipo" },
+  linkComingSoon: { en: "Link coming soon", pt: "Ligação em breve" },
+  menu: { en: "Menu", pt: "Menu" },
+  menuAria: { en: "Site menu", pt: "Menu do site" },
+  closeMenu: { en: "Close menu", pt: "Fechar menu" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {

@@ -682,3 +682,385 @@
     will-change: auto;
   }
 }
+
+/* Hallmark · macrostructure: Index-First · Motionsites seed: dot-hero
+ * theme: existing dglxss dark liquid-glass (Instrument Serif + system sans)
+ * tone: editorial-index · enrichment: E5 decorative CSS thumb (no figures)
+ * audience: studio visitors · use: read what ClipIndex is · CTA held (prototype)
+ * Pre-emit critique: P4 H4 E4 S4 R5 V3
+ */
+:root {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+a:focus-visible,
+button:focus-visible,
+[href]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.saas-intro {
+  letter-spacing: 0.01em;
+}
+
+
+.saas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .saas-grid:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.saas-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .saas-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.95fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    padding: 1.5rem;
+  }
+}
+
+.saas-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .saas-card-copy {
+    justify-content: space-between;
+    height: 100%;
+  }
+}
+
+.saas-card-copy-top {
+  min-width: 0;
+  width: 100%;
+}
+
+.saas-status {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  line-height: 1;
+  margin: 0 0 0.85rem;
+  display: inline-block;
+}
+
+.saas-card-name {
+  font-size: 2.125rem; /* 34px at 390 */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-style: normal;
+  color: #fff;
+  margin: 0 0 0.55rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media (min-width: 1440px) {
+  .saas-card-name {
+    font-size: 2.625rem; /* 42px */
+  }
+}
+
+.saas-card-line {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.saas-card-tracks,
+.saas-card-built {
+  margin: 0 0 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.saas-card-built {
+  margin-bottom: 0;
+}
+
+.saas-mono-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 0.4rem;
+}
+
+.saas-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.saas-track-list li {
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.saas-cta {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  color: rgba(255, 255, 255, 0.86);
+  background: none;
+  padding: 0;
+  min-height: 0;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.saas-cta:hover {
+  color: #fff;
+  background: none;
+}
+
+.saas-cta-pending {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+  background: none;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Printed ledger thumbnail — labels real, values dotted leaders only. */
+.clipindex-thumb {
+  --thumb-paper: #f4f2ef;
+  --thumb-ink: rgba(22, 21, 19, 0.7);
+  --thumb-rule: rgba(22, 21, 19, 0.22);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  align-self: start;
+  background: var(--thumb-paper);
+  color: var(--thumb-ink);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 768px) {
+  .clipindex-thumb {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+  }
+}
+
+.clipindex-ledger {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  padding: 0.7rem 0.65rem 0.55rem;
+  font-family: var(--font-mono);
+}
+
+.clipindex-ledger-mast {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--thumb-rule);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.clipindex-ledger-table {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr 1fr 1fr 1fr;
+  min-height: 0;
+}
+
+.clipindex-ledger-head,
+.clipindex-ledger-row {
+  display: grid;
+  grid-template-columns: 0.55rem minmax(3.4rem, 1.15fr) 1fr 1fr 0.85fr;
+  column-gap: 0.3rem;
+  align-items: end;
+  min-width: 0;
+}
+
+.clipindex-ledger-head {
+  align-items: end;
+  padding-bottom: 0.28rem;
+  font-size: 0.4375rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.clipindex-ledger-head > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.clipindex-ledger-row {
+  border-bottom: 0;
+  min-height: 0;
+}
+
+.clipindex-ledger-tick {
+  display: block;
+  width: 0.4rem;
+  height: 1px;
+  margin-bottom: 0.28rem;
+  background: var(--thumb-ink);
+  align-self: end;
+}
+
+.clipindex-ledger-head .clipindex-ledger-tick {
+  visibility: hidden;
+}
+
+.clipindex-ledger-platform {
+  font-size: 0.5rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding-bottom: 0.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.clipindex-ledger-leader {
+  display: block;
+  height: 1px;
+  margin-bottom: 0.28rem;
+  align-self: end;
+  background-image: radial-gradient(
+    circle at 0.5px 0.5px,
+    currentColor 0.5px,
+    transparent 0.6px
+  );
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .clipindex-ledger {
+    padding: 0.85rem 0.8rem 0.65rem;
+  }
+
+  .clipindex-ledger-mast {
+    font-size: 0.6875rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .clipindex-ledger-head {
+    font-size: 0.5rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .clipindex-ledger-platform {
+    font-size: 0.5625rem;
+  }
+}
+
+/* Mobile bottom sheet — same liquid-glass language as the header pill. */
+.site-menu-root {
+  pointer-events: none;
+}
+
+.site-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.site-menu-title,
+.site-menu-close {
+  font-family: var(--font-sans);
+}
+
+.site-menu-title {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.site-menu-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  pointer-events: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 1rem 1.1rem 0;
+  max-height: min(80dvh, 28rem);
+  overflow: auto;
+  background-color: rgba(8, 8, 8, 0.94);
+}
+
+.site-menu-saas-row {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-backdrop,
+  .site-menu-sheet,
+  .saas-cta {
+    transition: none;
+  }
+}
