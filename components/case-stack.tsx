@@ -111,6 +111,8 @@ function CaseCard({
     project.sections.find((s) => s.id === activeId) ?? project.sections[0];
   const live = hostLabel(project.external);
   const showQuickLinks = !open && Boolean(project.external || project.original);
+  const showCaseDetails =
+    allowCollapse && new Set(slots.map((slot) => slot.sectionId)).size > 1;
 
   const toggleFromControl = (event: { stopPropagation: () => void }) => {
     event.stopPropagation();
@@ -249,27 +251,31 @@ function CaseCard({
       {open && (
         <>
           <div className="px-5 sm:px-6 pt-1 pb-4">
-            <CaseMosaic
-              project={project}
-              slots={slots}
-              activeId={activeId}
-              onSelect={setActiveId}
-            />
+            {showCaseDetails ? (
+              <>
+                <CaseMosaic
+                  project={project}
+                  slots={slots}
+                  activeId={activeId}
+                  onSelect={setActiveId}
+                />
 
-            <div className="case-read mt-4" aria-live="polite">
-              <p className="text-[13px] sm:text-sm text-white/68 leading-relaxed">
-                {sectionBody(active, locale)}
-              </p>
-            </div>
+                <div className="case-read mt-4" aria-live="polite">
+                  <p className="text-[13px] sm:text-sm text-white/68 leading-relaxed">
+                    {sectionBody(active, locale)}
+                  </p>
+                </div>
 
-            <NestedNoteDeck
-              project={project}
-              activeId={activeId}
-              onSelect={setActiveId}
-            />
+                <NestedNoteDeck
+                  project={project}
+                  activeId={activeId}
+                  onSelect={setActiveId}
+                />
+              </>
+            ) : null}
 
             {(project.buildId || project.external || project.original) && (
-              <div className="mt-5 flex flex-wrap items-center gap-2">
+              <div className={`flex flex-wrap items-center gap-2 ${showCaseDetails ? "mt-5" : "mt-3"}`}>
                 {project.buildId ? (
                   <>
                     <Link
