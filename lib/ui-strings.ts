@@ -77,10 +77,19 @@ export const UI = {
     pt: "Um índice diário de preços para campanhas de clipping de criadores.",
   },
   clipindexTracksLabel: { en: "It tracks", pt: "Acompanha" },
-  clipindexTracks: {
-    en: "Median pay per 1,000 views by platform (TikTok, Instagram, YouTube Shorts, and X), budget left, and run-dry forecasts.",
-    pt: "O pagamento mediano por mil visualizações, por plataforma (TikTok, Instagram, YouTube Shorts e X), o orçamento restante e previsões de esgotamento do orçamento.",
+  clipindexTrackPay: {
+    en: "Pay per 1,000 views, by platform",
+    pt: "Pagamento por mil visualizações, por plataforma",
   },
+  clipindexTrackBudget: { en: "Budget left", pt: "Orçamento restante" },
+  clipindexTrackDry: {
+    en: "When the budget runs dry",
+    pt: "Quando o orçamento se esgota",
+  },
+  ledgerHeadPlatform: { en: "Platform", pt: "Plataforma" },
+  ledgerHeadRate: { en: "Per 1,000 views", pt: "Por mil visualizações" },
+  ledgerHeadBudget: { en: "Budget left", pt: "Orçamento restante" },
+  ledgerHeadDry: { en: "Runs dry", pt: "Esgota em" },
   clipindexBuilt: {
     en: "Built agent-first, with an API and MCP tools.",
     pt: "Feito primeiro para agentes, com uma API e ferramentas MCP.",
