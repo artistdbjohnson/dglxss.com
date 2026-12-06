@@ -239,6 +239,11 @@ function CaseCard({
             </div>
           )}
         </div>
+        {project.disclaimer && (
+          <p className="mt-2.5 text-[11px] sm:text-[12px] italic leading-snug text-white/40 max-w-[40ch]">
+            {t(project.disclaimer, locale)}
+          </p>
+        )}
       </div>
 
       {open && (

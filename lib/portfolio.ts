@@ -24,6 +24,8 @@ export type PortfolioProject = {
   original?: string;
   /** Local path under /public for a live screenshot thumbnail. */
   image?: string;
+  /** Optional muted note on the collapsed card, under the one-line. */
+  disclaimer?: Localized;
   sections: {
     id: string;
     title: Localized;
