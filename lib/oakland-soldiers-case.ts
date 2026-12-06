@@ -14,8 +14,8 @@ export const OAKLAND_SOLDIERS: PortfolioProject = {
   external: "https://soldierbasketball.vercel.app",
   original: "https://www.soldierbasketball.com/about-us",
   disclaimer: {
-    en: "Site build in vanilla stage. Sauce will be added shortly.",
-    pt: "Site build in vanilla stage. Sauce will be added shortly.",
+    en: "Still in vanilla. Sauce will be added shortly.",
+    pt: "Still in vanilla. Sauce will be added shortly.",
   },
   sections: [
     {
