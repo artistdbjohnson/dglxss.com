@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { HeroParticles } from "@/components/hero-particles";
 import { SiteNav } from "@/components/site-nav";
 import { CaseStack } from "@/components/case-stack";
+import { WebBuildGroups } from "@/components/web-build-groups";
 import {
   PortfolioTabs,
   projectsForWorkTab,
@@ -99,7 +100,11 @@ export function LandingPage() {
             aria-labelledby={`tab-${tab}`}
             className="shrink-0"
           >
-            <CaseStack key={tab} projects={projects} />
+            {tab === "saas" ? (
+              <CaseStack key="saas" projects={projects} mode="open" />
+            ) : (
+              <WebBuildGroups />
+            )}
           </div>
 
           <div className="flex-1 min-h-10" aria-hidden />

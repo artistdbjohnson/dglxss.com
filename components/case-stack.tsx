@@ -24,9 +24,19 @@ function liveLabel(project: PortfolioProject, locale: ReturnType<typeof useLocal
   return t(project.original ? UI.viewRebuild : UI.openLive, locale);
 }
 
-export function CaseStack({ projects }: { projects: PortfolioProject[] }) {
+export type CaseStackMode = "nested" | "open";
+
+export function CaseStack({
+  projects,
+  mode = "nested",
+}: {
+  projects: PortfolioProject[];
+  mode?: CaseStackMode;
+}) {
   const { locale } = useLocale();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(
+    mode === "open" ? (projects[0]?.id ?? null) : null,
+  );
 
   if (projects.length === 0) return null;
 
@@ -36,10 +46,13 @@ export function CaseStack({ projects }: { projects: PortfolioProject[] }) {
         <CaseCard
           key={project.id}
           project={project}
-          open={openId === project.id}
-          onToggle={() =>
-            setOpenId((id) => (id === project.id ? null : project.id))
-          }
+          open={mode === "open" ? true : openId === project.id}
+          showImage={mode === "open"}
+          allowCollapse={mode !== "open"}
+          onToggle={() => {
+            if (mode === "open") return;
+            setOpenId((id) => (id === project.id ? null : project.id));
+          }}
         />
       ))}
       <p className="sr-only">{t(UI.scanHint, locale)}</p>
@@ -79,10 +92,14 @@ function CaseCard({
   project,
   open,
   onToggle,
+  showImage = false,
+  allowCollapse = true,
 }: {
   project: PortfolioProject;
   open: boolean;
   onToggle: () => void;
+  showImage?: boolean;
+  allowCollapse?: boolean;
 }) {
   const { locale } = useLocale();
   const slots = useMemo(() => mosaicSlots(project), [project]);
@@ -126,7 +143,7 @@ function CaseCard({
         } as CSSProperties
       }
     >
-      {project.image && (
+      {showImage && project.image && (
         <a
           href={project.external || project.image}
           target={project.external ? "_blank" : undefined}
@@ -144,8 +161,8 @@ function CaseCard({
         </a>
       )}
       <div
-        className="w-full px-5 sm:px-6 py-4 sm:py-5 shrink-0 cursor-pointer"
-        onClick={onToggle}
+        className={`w-full px-5 sm:px-6 py-4 sm:py-5 shrink-0 ${allowCollapse ? "cursor-pointer" : ""}`}
+        onClick={allowCollapse ? onToggle : undefined}
       >
         <div className="flex items-start gap-2">
           <button
@@ -168,20 +185,22 @@ function CaseCard({
               )}
             </span>
           </button>
-          <button
-            type="button"
-            onClick={toggleFromControl}
-            aria-expanded={open}
-            aria-label={`${t(open ? UI.collapseCard : UI.expandCard, locale)} — ${project.name}`}
-            className="shrink-0 mt-0.5 -mr-1.5 inline-flex items-center justify-center min-h-8 min-w-8 text-white/40 hover:text-white/70 transition-colors"
-          >
-            <ChevronDown
-              size={16}
-              className={`transition-transform duration-200 ${
-                open ? "rotate-180" : ""
-              }`}
-            />
-          </button>
+          {allowCollapse && (
+            <button
+              type="button"
+              onClick={toggleFromControl}
+              aria-expanded={open}
+              aria-label={`${t(open ? UI.collapseCard : UI.expandCard, locale)} — ${project.name}`}
+              className="shrink-0 mt-0.5 -mr-1.5 inline-flex items-center justify-center min-h-8 min-w-8 text-white/40 hover:text-white/70 transition-colors"
+            >
+              <ChevronDown
+                size={16}
+                className={`transition-transform duration-200 ${
+                  open ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          )}
         </div>
 
         <div className="mt-1 flex items-center gap-3">
@@ -299,14 +318,16 @@ function CaseCard({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-label={t(UI.collapseCard, locale)}
-            className="w-full flex items-center justify-center pb-3.5 pt-1 min-h-10 text-white/40 hover:text-white/70 transition-colors"
-          >
-            <ChevronUp size={16} strokeWidth={2} />
-          </button>
+          {allowCollapse && (
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-label={t(UI.collapseCard, locale)}
+              className="w-full flex items-center justify-center pb-3.5 pt-1 min-h-10 text-white/40 hover:text-white/70 transition-colors"
+            >
+              <ChevronUp size={16} strokeWidth={2} />
+            </button>
+          )}
         </>
       )}
     </article>

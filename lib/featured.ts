@@ -1,5 +1,6 @@
 import type { PortfolioProject } from "./portfolio";
 import { BART_AND_WILLIE } from "./bart-and-willie-case";
+import { OAKLAND_SOLDIERS } from "./oakland-soldiers-case";
 import { LEGACY_CASES } from "./legacy-cases";
 import { SAAS_PRODUCTS } from "./saas-products";
 
@@ -33,7 +34,15 @@ export const WEB_BUILDS: PortfolioProject[] = [
   { ...BART_AND_WILLIE, image: WEB_THUMBS["bart-and-willie"] },
   { ...legacyCase("txdiepflap"), image: WEB_THUMBS.txdiepflap },
   { ...legacyCase("seanfalyon"), image: WEB_THUMBS.seanfalyon },
+  OAKLAND_SOLDIERS,
 ];
+
+export const WEB_BUILD_GROUPS = [
+  { id: "media", label: "groupMedia", projectIds: ["bart-and-willie"] },
+  { id: "healthcare", label: "groupHealthCare", projectIds: ["txdiepflap"] },
+  { id: "creative", label: "groupCreative", projectIds: ["seanfalyon"] },
+  { id: "sports", label: "groupSports", projectIds: ["oakland-soldiers"] },
+] as const;
 
 /** @deprecated use WEB_BUILDS */
 export const FEATURED_PROJECTS = WEB_BUILDS;

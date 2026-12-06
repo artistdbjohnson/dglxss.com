@@ -71,6 +71,10 @@ export const UI = {
   tabWebBuilds: { en: "Web Builds", pt: "Web Builds" },
   tabSaas: { en: "SaaS", pt: "SaaS" },
   workTabsAria: { en: "Work sections", pt: "Secções de trabalho" },
+  groupMedia: { en: "Media", pt: "Media" },
+  groupHealthCare: { en: "Health care", pt: "Saúde" },
+  groupCreative: { en: "Creative", pt: "Criativo" },
+  groupSports: { en: "Sports", pt: "Desporto" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {

@@ -204,6 +204,12 @@ const SURFACES: Record<string, CaseSurface> = {
     mist: "#fff4c2",
     motif: "gold",
   },
+  "oakland-soldiers": {
+    ink: "#e8d48a",
+    paper: "#12110c",
+    mist: "#f3ead0",
+    motif: "gold",
+  },
   checkclock: {
     ink: "#d4a017",
     paper: "#161410",
