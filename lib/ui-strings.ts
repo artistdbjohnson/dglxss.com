@@ -68,7 +68,6 @@ export const UI = {
   },
   contact: { en: "Say hello", pt: "Dizer olá" },
   workNav: { en: "Work", pt: "Trabalho" },
-  eyebrowBuilds: { en: "Work", pt: "Trabalho" },
   tabWebBuilds: { en: "Web Builds", pt: "Web Builds" },
   tabSaas: { en: "SaaS", pt: "SaaS" },
   workTabsAria: { en: "Work sections", pt: "Secções de trabalho" },
