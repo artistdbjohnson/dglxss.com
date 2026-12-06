@@ -74,6 +74,9 @@ export const UI = {
   workNav: { en: "Work", pt: "Trabalho" },
   eyebrowBuilds: { en: "Work", pt: "Trabalho" },
   buildsTitle: { en: "A few builds", pt: "Alguns sites" },
+  tabWebBuilds: { en: "Web Builds", pt: "Web Builds" },
+  tabSaas: { en: "SaaS", pt: "SaaS" },
+  workTabsAria: { en: "Work sections", pt: "Secções de trabalho" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {

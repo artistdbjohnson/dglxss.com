@@ -22,6 +22,8 @@ export type PortfolioProject = {
   buildId?: string;
   external?: string;
   original?: string;
+  /** Local path under /public for a live screenshot thumbnail. */
+  image?: string;
   sections: {
     id: string;
     title: Localized;

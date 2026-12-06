@@ -4,13 +4,19 @@ import { useEffect, useLayoutEffect } from "react";
 import { HeroParticles } from "@/components/hero-particles";
 import { SiteNav } from "@/components/site-nav";
 import { CaseStack } from "@/components/case-stack";
+import {
+  PortfolioTabs,
+  projectsForWorkTab,
+  useWorkTab,
+} from "@/components/portfolio-tabs";
 import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
-import { FEATURED_PROJECTS } from "@/lib/featured";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export function LandingPage() {
   const { locale } = useLocale();
+  const [tab, setTab] = useWorkTab();
+  const projects = projectsForWorkTab(tab);
 
   useEffect(() => {
     document.title = `dglxss — ${t(UI.heroLine, locale)}`;
@@ -31,6 +37,14 @@ export function LandingPage() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.style.scrollBehavior = "auto";
       document.documentElement.style.scrollSnapType = "none";
+    }
+
+    const hash = window.location.hash.replace("#", "");
+    const query = new URLSearchParams(window.location.search).get("tab");
+    if (hash === "saas" || hash === "web" || query === "saas" || query === "web") {
+      requestAnimationFrame(() => {
+        document.getElementById("portfolio")?.scrollIntoView({ block: "start" });
+      });
     }
   }, []);
 
@@ -80,20 +94,15 @@ export function LandingPage() {
         }}
       >
         <div className="flex flex-col min-h-[100dvh] max-w-2xl lg:max-w-3xl xl:max-w-4xl w-full mx-auto px-11 sm:px-14 lg:px-16 pt-[calc(var(--deck-top)+0.85rem)] sm:pt-[calc(var(--deck-top)+1.1rem)]">
-          <div className="mb-6 sm:mb-8 text-center shrink-0">
-            <p className="text-[0.6rem] font-medium tracking-[0.2em] uppercase text-white/40 mb-1">
-              {t(UI.eyebrowBuilds, locale)}
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl text-white tracking-tight"
-              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
-            >
-              {t(UI.buildsTitle, locale)}
-            </h2>
-          </div>
+          <PortfolioTabs tab={tab} onTab={setTab} />
 
-          <div className="shrink-0">
-            <CaseStack projects={FEATURED_PROJECTS} />
+          <div
+            role="tabpanel"
+            id="portfolio-panel"
+            aria-labelledby={`tab-${tab}`}
+            className="shrink-0"
+          >
+            <CaseStack key={tab} projects={projects} />
           </div>
 
           <div className="flex-1 min-h-10" aria-hidden />

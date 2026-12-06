@@ -126,6 +126,23 @@ function CaseCard({
         } as CSSProperties
       }
     >
+      {project.image && (
+        <a
+          href={project.external || project.image}
+          target={project.external ? "_blank" : undefined}
+          rel={project.external ? "noopener noreferrer" : undefined}
+          onClick={(event) => event.stopPropagation()}
+          className="block overflow-hidden rounded-t-2xl aspect-[16/10] bg-white/[0.03]"
+          aria-label={`${liveLabel(project, locale)} — ${project.name}`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt=""
+            className="h-full w-full object-cover object-top"
+          />
+        </a>
+      )}
       <div
         className="w-full px-5 sm:px-6 py-4 sm:py-5 shrink-0 cursor-pointer"
         onClick={onToggle}
