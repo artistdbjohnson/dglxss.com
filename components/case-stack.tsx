@@ -20,6 +20,10 @@ import {
 } from "@/lib/case-surfaces";
 import { t, UI } from "@/lib/ui-strings";
 
+function liveLabel(project: PortfolioProject, locale: ReturnType<typeof useLocale>["locale"]) {
+  return t(project.original ? UI.viewRebuild : UI.openLive, locale);
+}
+
 export function CaseStack({ projects }: { projects: PortfolioProject[] }) {
   const { locale } = useLocale();
   const [openId, setOpenId] = useState<string | null>(null);
@@ -184,7 +188,7 @@ function CaseCard({
               {project.external && (
                 <CollapsedQuickLink
                   href={project.external}
-                  label={t(UI.viewRebuild, locale)}
+                  label={liveLabel(project, locale)}
                   projectName={project.name}
                 />
               )}
@@ -252,7 +256,7 @@ function CaseCard({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-4 py-2.5 text-[13px] font-medium min-h-10 hover:bg-white/90 transition-colors"
                       >
-                        {t(UI.viewRebuild, locale)}
+                        {liveLabel(project, locale)}
                         <ArrowUpRight size={14} />
                       </a>
                     )}
