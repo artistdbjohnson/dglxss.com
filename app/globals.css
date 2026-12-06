@@ -682,3 +682,281 @@
     will-change: auto;
   }
 }
+
+/* Hallmark · macrostructure: Index-First · Motionsites seed: dot-hero
+ * theme: existing dglxss dark liquid-glass (Instrument Serif + system sans)
+ * tone: editorial-index · enrichment: E5 decorative CSS thumb (no figures)
+ * audience: studio visitors · use: read what ClipIndex is · CTA held (prototype)
+ * Pre-emit critique: P4 H4 E4 S4 R5 V3
+ */
+:root {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+a:focus-visible,
+button:focus-visible,
+[href]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.saas-intro {
+  letter-spacing: 0.01em;
+}
+
+.saas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .saas-grid {
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.saas-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .saas-card {
+    grid-template-columns: minmax(0, 1.2fr) minmax(10.5rem, 0.85fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    padding: 1.5rem 1.5rem 1.6rem;
+  }
+}
+
+.saas-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.saas-status {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  line-height: 1;
+  margin: 0 0 0.85rem;
+}
+
+.saas-card-name {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-style: normal;
+  color: #fff;
+  margin: 0 0 0.55rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.saas-card-line {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.saas-card-tracks,
+.saas-card-built {
+  margin: 0 0 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.saas-mono-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.3rem;
+}
+
+.saas-cta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+}
+
+.saas-cta:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.saas-cta.is-disabled {
+  margin-top: 0.35rem;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Decorative ClipIndex paper inset — Motionsites seed: dot-hero (dot punctuation + hairlines). */
+.clipindex-thumb {
+  --thumb-paper: #f3efe6;
+  --thumb-ink: #161513;
+  --thumb-rule: rgba(22, 21, 19, 0.16);
+  --thumb-bar: rgba(22, 21, 19, 0.28);
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0;
+  min-height: 8.5rem;
+  height: 100%;
+  background: var(--thumb-paper);
+  color: var(--thumb-ink);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+.clipindex-thumb-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.45rem;
+  border-right: 1px solid var(--thumb-rule);
+}
+
+.clipindex-thumb-row {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--thumb-rule);
+}
+
+.clipindex-thumb-row.is-short {
+  width: 55%;
+}
+
+.clipindex-thumb-row.is-mid {
+  width: 78%;
+}
+
+.clipindex-thumb-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0.7rem 0.7rem;
+  min-width: 0;
+}
+
+.clipindex-thumb-tides {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--thumb-rule);
+}
+
+.clipindex-thumb-bar {
+  display: block;
+  height: 2px;
+  background: var(--thumb-bar);
+  border-radius: 1px;
+}
+
+.clipindex-thumb-bar.is-a {
+  width: 72%;
+}
+
+.clipindex-thumb-bar.is-b {
+  width: 48%;
+}
+
+.clipindex-thumb-bar.is-c {
+  width: 86%;
+}
+
+.clipindex-thumb-dots {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  min-height: 2.4rem;
+  padding-top: 0.15rem;
+}
+
+.clipindex-thumb-col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.28rem;
+}
+
+.clipindex-thumb-col i {
+  display: block;
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--thumb-ink);
+  opacity: 0.72;
+}
+
+/* Mobile bottom sheet — same liquid-glass language as the header pill. */
+.site-menu-root {
+  pointer-events: none;
+}
+
+.site-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.site-menu-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  pointer-events: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
+  max-height: min(80dvh, 28rem);
+  overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-backdrop,
+  .site-menu-sheet,
+  .saas-cta {
+    transition: none;
+  }
+}

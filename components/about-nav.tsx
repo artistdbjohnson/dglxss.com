@@ -29,6 +29,12 @@ export function AboutNav() {
           >
             {t(UI.home, locale)}
           </Link>
+          <Link
+            href="/saas"
+            className="rounded-full px-3.5 sm:px-4 py-2 text-[0.8125rem] sm:text-sm font-medium min-h-10 inline-flex items-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
+          >
+            {t(UI.tabSaas, locale)}
+          </Link>
           <LanguageSwitch />
         </div>
       </div>

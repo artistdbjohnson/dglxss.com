@@ -62,6 +62,34 @@ export const UI = {
     en: "built by dglxss",
     pt: "feito por dglxss",
   },
+  // PT strings below are first-pass pt-PT drafts — flag for a native pass.
+  tabSaas: { en: "SaaS", pt: "SaaS" },
+  saasIntro: {
+    en: "Software products from the studio.",
+    pt: "Produtos de software do estúdio.",
+  },
+  saasIndexAria: {
+    en: "Studio software products",
+    pt: "Produtos de software do estúdio",
+  },
+  clipindexLine: {
+    en: "A daily price index for creator-clipping campaigns.",
+    pt: "Um índice diário de preços para campanhas de clipping de criadores.",
+  },
+  clipindexTracksLabel: { en: "It tracks", pt: "Acompanha" },
+  clipindexTracks: {
+    en: "Median pay per 1,000 views by platform (TikTok, Instagram, YouTube Shorts, and X), budget left, and run-dry forecasts.",
+    pt: "O pagamento mediano por mil visualizações, por plataforma (TikTok, Instagram, YouTube Shorts e X), o orçamento restante e previsões de esgotamento do orçamento.",
+  },
+  clipindexBuilt: {
+    en: "Built agent-first, with an API and MCP tools.",
+    pt: "Feito primeiro para agentes, com uma API e ferramentas MCP.",
+  },
+  statusPrototype: { en: "Prototype", pt: "Protótipo" },
+  linkComingSoon: { en: "Link coming soon", pt: "Ligação em breve" },
+  menu: { en: "Menu", pt: "Menu" },
+  menuAria: { en: "Site menu", pt: "Menu do site" },
+  closeMenu: { en: "Close menu", pt: "Fechar menu" },
 } as const satisfies Record<string, UiDict>;
 
 export const PORTFOLIO_TAB_COPY = {
