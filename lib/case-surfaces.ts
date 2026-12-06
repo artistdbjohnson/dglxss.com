@@ -180,29 +180,11 @@ const SURFACES: Record<string, CaseSurface> = {
     mist: "#e8eef4",
     motif: "wing",
   },
-  "good-miles": {
-    ink: "#e8e8e8",
-    paper: "#0a0a0a",
-    mist: "#f2f2f2",
-    motif: "stripe",
-  },
-  structr: {
-    ink: "#2a2a38",
-    paper: "#e8eaf3",
-    mist: "#f6f7fb",
+  clipindex: {
+    ink: "#16181D",
+    paper: "#F2EFE7",
+    mist: "#E3DFD4",
     motif: "soft",
-  },
-  "plinth-editor": {
-    ink: "#d4c4a0",
-    paper: "#16120e",
-    mist: "#f0e6d4",
-    motif: "bronze",
-  },
-  loom: {
-    ink: "#e8dcc8",
-    paper: "#111111",
-    mist: "#f3eee6",
-    motif: "warm",
   },
   "bart-and-willie": {
     ink: "#e4cc00",

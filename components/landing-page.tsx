@@ -19,8 +19,8 @@ export function LandingPage() {
   const projects = projectsForWorkTab(tab);
 
   useEffect(() => {
-    document.title = `dglxss — ${t(UI.heroLine, locale)}`;
-  }, [locale]);
+    document.title = "dglxss";
+  }, []);
 
   useLayoutEffect(() => {
     if ("scrollRestoration" in history) {
@@ -71,16 +71,13 @@ export function LandingPage() {
           id="hero"
           className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-[var(--deck-top)] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center"
         >
-          <div className="flex flex-col items-center -translate-y-[4%] sm:-translate-y-[6%]">
+          <div className="flex flex-col items-center">
             <h1
               className="hero-display hero-title hero-enter text-white lowercase max-w-[17ch] sm:max-w-[22ch] md:max-w-none"
               style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
             >
               {t(UI.brandLine, locale)}
             </h1>
-            <p className="hero-sub hero-enter-delay text-[0.8125rem] sm:text-sm md:text-[0.9375rem] text-white/62 mt-5 md:mt-7 font-medium max-w-[28ch] sm:max-w-[36ch] leading-relaxed">
-              {t(UI.heroLine, locale)}
-            </p>
           </div>
         </div>
       </section>
@@ -94,7 +91,20 @@ export function LandingPage() {
         }}
       >
         <div className="flex flex-col min-h-[100dvh] max-w-2xl lg:max-w-3xl xl:max-w-4xl w-full mx-auto px-11 sm:px-14 lg:px-16 pt-[calc(var(--deck-top)+0.85rem)] sm:pt-[calc(var(--deck-top)+1.1rem)]">
-          <PortfolioTabs tab={tab} onTab={setTab} />
+          <div className="mb-6 sm:mb-8 text-center shrink-0">
+            <p className="text-[0.6rem] font-medium tracking-[0.2em] uppercase text-white/40 mb-1">
+              {t(UI.eyebrowBuilds, locale)}
+            </p>
+            <h2
+              className="text-2xl sm:text-3xl text-white tracking-tight"
+              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+            >
+              {t(UI.buildsTitle, locale)}
+            </h2>
+            <div className="mt-4 sm:mt-5">
+              <PortfolioTabs tab={tab} onTab={setTab} />
+            </div>
+          </div>
 
           <div
             role="tabpanel"
