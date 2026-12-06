@@ -91,20 +91,7 @@ export function LandingPage() {
         }}
       >
         <div className="flex flex-col min-h-[100dvh] max-w-2xl lg:max-w-3xl xl:max-w-4xl w-full mx-auto px-11 sm:px-14 lg:px-16 pt-[calc(var(--deck-top)+0.85rem)] sm:pt-[calc(var(--deck-top)+1.1rem)]">
-          <div className="mb-6 sm:mb-8 text-center shrink-0">
-            <p className="text-[0.6rem] font-medium tracking-[0.2em] uppercase text-white/40 mb-1">
-              {t(UI.eyebrowBuilds, locale)}
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl text-white tracking-tight"
-              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
-            >
-              {t(UI.buildsTitle, locale)}
-            </h2>
-            <div className="mt-4 sm:mt-5">
-              <PortfolioTabs tab={tab} onTab={setTab} />
-            </div>
-          </div>
+          <PortfolioTabs tab={tab} onTab={setTab} />
 
           <div
             role="tabpanel"
