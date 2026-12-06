@@ -19,6 +19,7 @@ import {
   type MosaicSlot,
 } from "@/lib/case-surfaces";
 import { t, UI } from "@/lib/ui-strings";
+import { ClipIndexTiles } from "@/components/clipindex-tiles";
 
 function liveLabel(project: PortfolioProject, locale: ReturnType<typeof useLocale>["locale"]) {
   return t(project.original ? UI.viewRebuild : UI.openLive, locale);
@@ -167,26 +168,44 @@ function CaseCard({
         onClick={allowCollapse ? onToggle : undefined}
       >
         <div className="flex items-start gap-2">
-          <button
-            type="button"
-            onClick={toggleFromControl}
-            aria-expanded={open}
-            className="flex-1 min-w-0 text-left min-h-11"
-          >
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-                {project.name}
-              </h3>
-              <span className="text-white/42 text-[11px] tabular-nums tracking-wide">
-                {project.year}
-              </span>
-              {project.status === "in-progress" && (
-                <span className="liquid-glass rounded-full px-2 py-0.5 text-[9px] uppercase tracking-wider font-semibold text-white/80">
-                  {t(UI.inProgressBadge, locale)}
+          {allowCollapse ? (
+            <button
+              type="button"
+              onClick={toggleFromControl}
+              aria-expanded={open}
+              className="flex-1 min-w-0 text-left min-h-11"
+            >
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                  {project.name}
+                </h3>
+                <span className="text-white/42 text-[11px] tabular-nums tracking-wide">
+                  {project.year}
                 </span>
-              )}
-            </span>
-          </button>
+                {project.status === "in-progress" && (
+                  <span className="liquid-glass rounded-full px-2 py-0.5 text-[9px] uppercase tracking-wider font-semibold text-white/80">
+                    {t(UI.inProgressBadge, locale)}
+                  </span>
+                )}
+              </span>
+            </button>
+          ) : (
+            <div className="flex-1 min-w-0 text-left min-h-11">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                  {project.name}
+                </h3>
+                <span className="text-white/42 text-[11px] tabular-nums tracking-wide">
+                  {project.year}
+                </span>
+                {project.status === "in-progress" && (
+                  <span className="liquid-glass rounded-full px-2 py-0.5 text-[9px] uppercase tracking-wider font-semibold text-white/80">
+                    {t(UI.inProgressBadge, locale)}
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
           {allowCollapse && (
             <button
               type="button"
@@ -251,6 +270,11 @@ function CaseCard({
       {open && (
         <>
           <div className="px-5 sm:px-6 pt-1 pb-4">
+            {project.id === "clipindex" ? (
+              <div className="mb-4">
+                <ClipIndexTiles />
+              </div>
+            ) : null}
             {showCaseDetails ? (
               <>
                 <CaseMosaic

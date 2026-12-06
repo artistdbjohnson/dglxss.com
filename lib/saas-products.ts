@@ -9,8 +9,8 @@ export const SAAS_PRODUCTS: PortfolioProject[] = [
     id: "clipindex",
     name: "ClipIndex",
     line: {
-      en: "Clipping campaign rates: median rate per 1K views by platform, budget left, and run-dry forecasts.",
-      pt: "Taxas de campanhas de clipping: taxa mediana por 1K visualizações por plataforma, orçamento restante, e previsões de esgotamento.",
+      en: "Clipping campaign rates, budgets and run-dry forecasts.",
+      pt: "Taxas, orçamentos e previsões de esgotamento de campanhas de clipping.",
     },
     kind: ["saas"],
     year: "2026",
@@ -23,8 +23,8 @@ export const SAAS_PRODUCTS: PortfolioProject[] = [
         id: "brief",
         title: { en: "What it is", pt: "O que é" },
         body: {
-          en: "Clipping campaign rates: median rate per 1K views by platform, budget left, and run-dry forecasts.",
-          pt: "Taxas de campanhas de clipping: taxa mediana por 1K visualizações por plataforma, orçamento restante, e previsões de esgotamento.",
+          en: "Clipping campaign rates, budgets and run-dry forecasts.",
+          pt: "Taxas, orçamentos e previsões de esgotamento de campanhas de clipping.",
         },
       },
     ],
