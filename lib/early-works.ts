@@ -1,27 +1,24 @@
 /**
- * Early Works: pulled from the public Krop portfolio https://www.krop.com/hannmwamba/
- * Sections, titles and captions are Krop's own. Krop shows no years, so none are shown here.
- * Source manifest: /workspace/dglxss-early-works/source/manifest.json
+ * Early Works: three sections from Douglxss's earlier portfolio.
+ * Sections, titles and captions are the source's own. No years are shown.
  */
 export type EarlyImage = {
   src: string;
   width: number;
   height: number;
-  /** Krop caption, whitespace-normalised. Empty when Krop shows none. */
+  /** Caption, whitespace-normalised. Empty when the source shows none. */
   title: string;
-  /** Second caption line from Krop, e.g. "Album Packaging". */
+  /** Second caption line, e.g. "Album Packaging". */
   note: string;
   blur: string;
 };
 
 export type EarlySection = {
   id: string;
-  /** Krop image-set title, verbatim. */
+  /** Source image-set title, verbatim. */
   title: string;
   images: EarlyImage[];
 };
-
-export const EARLY_SOURCE_URL = "https://www.krop.com/hannmwamba/";
 
 export const EARLY_SECTIONS: EarlySection[] = [
   {
@@ -236,14 +233,6 @@ export const EARLY_SECTIONS: EarlySection[] = [
       },
       {
         "src": "/early-works/cgi-product-03.webp",
-        "width": 1322,
-        "height": 1800,
-        "title": "Faraday Future",
-        "note": "",
-        "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoJAAwAAsBMJZwAApyUCzsbMADynkHB9BUHbZgy3cnRzeA6bbKGhCU+wKu0H3XizE5tfB7AAAA="
-      },
-      {
-        "src": "/early-works/cgi-product-04.webp",
         "width": 778,
         "height": 1500,
         "title": "Corkcicle",
@@ -251,15 +240,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoGAAwAAsBMJaQAAp1c2ShQAP72faRjujkPYIaiv8bCim1PeAAAAA=="
       },
       {
-        "src": "/early-works/cgi-product-05.webp",
-        "width": 1510,
-        "height": 1800,
-        "title": "Lexus USA",
-        "note": "",
-        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoKAAwAAsBMJZQCdAELQqEOgIAA/uGr3RuN59+zq6C4hbay2HkF/Yfd0xi/HzDmssgHSupz/MD174SsH/oKSHw3vl5fsK7UcVanFAAA"
-      },
-      {
-        "src": "/early-works/cgi-product-06.webp",
+        "src": "/early-works/cgi-product-04.webp",
         "width": 1700,
         "height": 1202,
         "title": "Lexus USA",
@@ -267,7 +248,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoMAAkAAsBMJZwAAxYUIewxUAD+8nOR7zfCLQZX4+1pwCyGuRyr7urL2dRExleY5Z7xRt9eQGPOyebY5ps1RrrAAAA="
       },
       {
-        "src": "/early-works/cgi-product-07.webp",
+        "src": "/early-works/cgi-product-05.webp",
         "width": 1700,
         "height": 1133,
         "title": "Platinum Motorsport",
@@ -275,7 +256,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAgAAsBMJZQCdAEUpKURmkAA/uI8fAiMB9xa7YZ2AX32RAK/cMm53tjyNLjGP3bjKyP+Iscfh5+zwAA="
       },
       {
-        "src": "/early-works/cgi-product-08.webp",
+        "src": "/early-works/cgi-product-06.webp",
         "width": 1700,
         "height": 1133,
         "title": "Platinum Motorsport",
@@ -283,7 +264,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoMAAgAAsBMJZQAAp2ODj2cAAD+82EFCeXr03PbI7cm3YPDoKzpwkcytUWEZeSU3IqkBbpkss3yWaujQImuOYArFgQAAA=="
       },
       {
-        "src": "/early-works/cgi-product-09.webp",
+        "src": "/early-works/cgi-product-07.webp",
         "width": 850,
         "height": 526,
         "title": "Distortion Winch Co.",
@@ -291,15 +272,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAcAAsBMJaQAAxf7YQZKZoAA/vX8mFEZvgHbxhUC4ILc19/9K/7u08VpJ9AGcOAAAA=="
       },
       {
-        "src": "/early-works/cgi-product-10.webp",
-        "width": 1700,
-        "height": 1017,
-        "title": "Distortion Winch Co.",
-        "note": "",
-        "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoMAAcAAsBMJZQCdAEQ/c+lCQAA/vLkHz3sssbDOLZ9aIPEFLRqnslLxBZuz4LK4zjAczcAAAA="
-      },
-      {
-        "src": "/early-works/cgi-product-11.webp",
+        "src": "/early-works/cgi-product-08.webp",
         "width": 540,
         "height": 777,
         "title": "Wynatte",
@@ -307,7 +280,7 @@ export const EARLY_SECTIONS: EarlySection[] = [
         "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoIAAwAAsBMJaQAApzBLcMgAP76DEcFtvCIBADo1wlQBpqh2ahnmwAA"
       },
       {
-        "src": "/early-works/cgi-product-12.webp",
+        "src": "/early-works/cgi-product-09.webp",
         "width": 850,
         "height": 855,
         "title": "Motts",
@@ -418,11 +391,11 @@ export const EARLY_SECTIONS: EarlySection[] = [
       },
       {
         "src": "/early-works/music-entertainment-13.webp",
-        "width": 1200,
-        "height": 1800,
+        "width": 1700,
+        "height": 2550,
         "title": "August Alsina",
         "note": "Album Packaging",
-        "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoIAAwAAsBMJYwCdAD0rWcoxz0AAP7qOgpN3rrq+IsayuTNixb2pO/BP0DJKoplxC4meW76LdIo7ZitompXe++p8/QjIaIlSAAAAA=="
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoIAAwAAsBMJYwCdAD0rDPjAAD+6joKTd666viLGsrkzYsW9qTvwT9Ax4TEE0O0kqtfW0zyAg8s0Z/nVn4ZfJDhBq0tFAAA"
       },
       {
         "src": "/early-works/music-entertainment-14.webp",
@@ -802,27 +775,27 @@ export const EARLY_SECTIONS: EarlySection[] = [
       },
       {
         "src": "/early-works/music-entertainment-61.webp",
-        "width": 1200,
-        "height": 1800,
+        "width": 1700,
+        "height": 2550,
         "title": "R. City",
         "note": "",
-        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoIAAwAAsBMJZwAAp1QFPU+yAAA/thyB/d8Kzgo75zdiV8yWtOweryntg4X2TBQ8p3cdt6sAZNU/p+qJ4xzwwaLfprJovgA"
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoIAAwAAsBMJZwAD4iu0WMnZYd8AAD+2HIH93woR1N5zdiV8yCn0BsWnRzkciuisxKOE2elscOHxQhDmMimXEb4a7RfAAAA"
       },
       {
         "src": "/early-works/music-entertainment-62.webp",
-        "width": 1200,
-        "height": 1800,
+        "width": 1700,
+        "height": 2550,
         "title": "R. City",
         "note": "",
-        "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoIAAwAAsBMJZwAAppnKjWAAP72e34yjDCFyFp2o/25YTPPbmRPm4T5vXXSiM4Q6cm7jbFvXVG7uYlqShwAAA=="
+        "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoIAAwAAsBMJZwAAppnKjWAAP72e34yjDCFyFqUSWpVy+qvntzIn89X1+cQk4iHjq70gvBuESpmFFN7TJIUAA=="
       },
       {
         "src": "/early-works/music-entertainment-63.webp",
-        "width": 1391,
-        "height": 1800,
+        "width": 1700,
+        "height": 2200,
         "title": "R. City",
         "note": "",
-        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoJAAwAAsBMJZwAAtz9POt0AP6cLYaW3dtSM/+aFFEa9VZ3INd19RkegNKB7ojyHqvkSmNeBnDiu25hggTLLEtL0VASQk/tUYxNtQgA"
+        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoJAAwAAsBMJZwAAtz9POt0AP6cLYaW3dtSM/+aFFEa9VZ3INd19RkegNKB9BBAS470P0+a8A4ron7ykgLMspT/bp44hJkBmFmYeQAA"
       },
       {
         "src": "/early-works/music-entertainment-64.webp",

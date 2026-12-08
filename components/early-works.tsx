@@ -6,7 +6,6 @@ import { useLocale } from "@/lib/locale";
 import { t, UI } from "@/lib/ui-strings";
 import {
   EARLY_SECTIONS,
-  EARLY_SOURCE_URL,
   type EarlySection,
 } from "@/lib/early-works";
 import { EARLY_ARCHIVE } from "@/lib/early-archive";
@@ -33,9 +32,13 @@ const LAYOUT: Record<string, { cols: string; gap: string; sizes: string }> = {
 
 type Open = { section: EarlySection; index: number; opener: HTMLElement | null };
 
+/** Archive tiles rendered per "Show more" step. */
+const ARCHIVE_BATCH = 48;
+
 export function EarlyWorks() {
   const { locale } = useLocale();
   const [open, setOpen] = useState<Open | null>(null);
+  const [archiveShown, setArchiveShown] = useState(ARCHIVE_BATCH);
   const openRef = useRef<Open | null>(null);
   const archive: EarlySection = {
     id: "archive",
@@ -130,16 +133,8 @@ export function EarlyWorks() {
             </span>
           )}
         </header>
-        {archive.images.length === 0 ? (
-          <p
-            data-archive-empty
-            className="py-10 text-center text-[0.8125rem] tracking-wide text-white/35"
-          >
-            {t(UI.earlyArchiveEmpty, locale)}
-          </p>
-        ) : (
           <div className="columns-3 sm:columns-4 lg:columns-5 gap-1.5 sm:gap-2 [&>figure]:mb-1.5 sm:[&>figure]:mb-2">
-            {archive.images.map((img, index) => (
+            {archive.images.slice(0, archiveShown).map((img, index) => (
               <figure key={img.src} className="break-inside-avoid">
                 <button
                   type="button"
@@ -164,20 +159,26 @@ export function EarlyWorks() {
               </figure>
             ))}
           </div>
+        {archiveShown < archive.images.length && (
+          <div className="mt-6 sm:mt-8 flex flex-col items-center gap-2">
+            <button
+              type="button"
+              data-archive-more
+              onClick={() => setArchiveShown((n) => n + ARCHIVE_BATCH)}
+              className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-5 text-[0.8125rem] tracking-wide text-white/70 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            >
+              {t(UI.earlyShowMore, locale)}
+            </button>
+            <p
+              className="text-[11px] tabular-nums tracking-wide text-white/35"
+              aria-live="polite"
+              data-archive-shown={`${Math.min(archiveShown, archive.images.length)}/${archive.images.length}`}
+            >
+              {Math.min(archiveShown, archive.images.length)} / {archive.images.length}
+            </p>
+          </div>
         )}
       </section>
-
-      <p className="text-center text-[11px] tracking-wide text-white/35 pb-2">
-        {t(UI.earlySourceLead, locale)} ·{" "}
-        <a
-          href={EARLY_SOURCE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4 decoration-white/20 hover:text-white/70 transition-colors"
-        >
-          krop.com/hannmwamba
-        </a>
-      </p>
 
       {open && (
         <EarlyLightbox

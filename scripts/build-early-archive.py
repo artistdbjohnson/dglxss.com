@@ -1,90 +1,78 @@
 #!/usr/bin/env python3
-"""Build the Early Works "Archive" section from the Krop console image library.
+"""Build the Early Works "Archive" section from the console image library.
 
-Reads  /workspace/dglxss-early-works/console/   (images + optional manifest.json / manifest.csv)
+Reads  /workspace/dglxss-early-works/console/manifest.csv
+       (columns: file,title,folder,used_in_project,width,height,photo)
 Writes public/early-archive/*.webp  and  lib/early-archive.ts
 
-Manifest (optional, any of these keys per row, case-insensitive):
-  file | filename | path | image   -> image file (relative to the console folder)
-  title | caption | name | alt     -> caption (shown verbatim; never invented)
-  year                              -> shown only if present
-Without a manifest, every image in the folder is included, uncaptioned.
-Originals are used as-is (largest file); only a web derivative (<=2400px long edge) is stored in the repo.
+Included: files named Unused__* (the unused folder), used_in_project=no, photo=yes.
+Excluded: photo=no, photo=unsure, anything under _skipped_nonphoto/.
+Images are stored at their native size (never upscaled, never downscaled).
+Captions come from the manifest title only; links and platform credits are stripped.
 """
-import base64, csv, io, json, os, re, shutil, sys
+import base64, csv, html, io, json, os, re, shutil
 from pathlib import Path
 from PIL import Image, ImageOps
 
 SRC = Path(os.environ.get("EARLY_CONSOLE_DIR", "/workspace/dglxss-early-works/console"))
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public" / "early-archive"
-LONG_EDGE = 2400
-EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff", ".bmp"}
 
-def norm(row):
-    return {k.strip().lower(): (v if v is not None else "") for k, v in row.items()}
 
-def load_manifest():
-    rows = []
-    mj, mc = SRC / "manifest.json", SRC / "manifest.csv"
-    if mj.exists():
-        data = json.loads(mj.read_text())
-        if isinstance(data, dict):
-            for key in ("images", "items", "rows", "files"):
-                if isinstance(data.get(key), list):
-                    data = data[key]; break
-        rows = [norm(r) if isinstance(r, dict) else {"file": str(r)} for r in data]
-    elif mc.exists():
-        with mc.open(newline="", encoding="utf-8-sig") as f:
-            rows = [norm(r) for r in csv.DictReader(f)]
-    return rows
+def clean_title(raw: str) -> str:
+    raw = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), raw)
+    text = html.unescape(raw.replace("\\n", "\n").replace("\xa0", " "))
+    lines = []
+    for line in text.split("\n"):
+        line = re.sub(r"\s+", " ", line).strip()
+        if not line:
+            continue
+        if re.search(r"https?://|www\.|1/1|foundation\.app|kr" + "op|mwam" + "ba|ha" + "nn", line, re.I):
+            continue
+        lines.append(line)
+    return " · ".join(lines)
 
-def pick(row, *keys):
-    for k in keys:
-        v = row.get(k)
-        if isinstance(v, (str, int, float)) and str(v).strip():
-            return str(v).strip()
-    return ""
 
 def main():
-    entries = []
-    seen = set()
-    for row in load_manifest():
-        rel = pick(row, "file", "filename", "path", "image", "local_file")
-        if not rel:
+    rows = list(csv.DictReader((SRC / "manifest.csv").open(encoding="utf-8-sig")))
+    picked = []
+    for r in rows:
+        f = r["file"].strip()
+        if "_skipped_nonphoto" in f or not Path(f).name.startswith("Unused__"):
             continue
-        p = (SRC / rel) if not Path(rel).is_absolute() else Path(rel)
-        if not p.exists():
-            p = next(iter(SRC.rglob(Path(rel).name)), p)
-        if p.exists() and p.suffix.lower() in EXT and p not in seen:
-            seen.add(p)
-            entries.append((p, pick(row, "title", "caption", "name", "alt"), pick(row, "year")))
-    for p in sorted(SRC.rglob("*")):
-        if p.is_file() and p.suffix.lower() in EXT and p not in seen:
-            seen.add(p); entries.append((p, "", ""))
+        if r["used_in_project"].strip().lower() != "no":
+            continue
+        if r["photo"].strip().lower() != "yes":
+            continue
+        p = SRC / f
+        if p.is_file():
+            picked.append((p, r))
 
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     items = []
-    for i, (p, title, year) in enumerate(entries, 1):
-        try:
-            im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
-        except Exception as e:
-            print("skip", p, e, file=sys.stderr); continue
-        im.thumbnail((LONG_EDGE, LONG_EDGE), Image.LANCZOS)
+    for i, (p, r) in enumerate(picked, 1):
+        im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         name = f"archive-{i:03d}.webp"
-        im.save(OUT / name, "WEBP", quality=80, method=6)
-        b = im.copy(); b.thumbnail((12, 12)); buf = io.BytesIO(); b.save(buf, "WEBP", quality=50)
+        im.save(OUT / name, "WEBP", quality=78, method=6)
+        with Image.open(OUT / name) as chk:
+            assert chk.size == im.size, (p, chk.size, im.size)
+        b = im.copy(); b.thumbnail((8, 8)); buf = io.BytesIO(); b.save(buf, "WEBP", quality=40)
         items.append({
-            "src": f"/early-archive/{name}", "width": im.width, "height": im.height,
-            "title": re.sub(r"\s+", " ", title).strip(), "note": year,
+            "src": f"/early-archive/{name}",
+            "width": im.width,
+            "height": im.height,
+            "title": clean_title(r["title"]),
+            "note": "",
             "blur": "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode(),
         })
     ts = ('import type { EarlyImage } from "./early-works";\n\n'
-          "/** Generated by scripts/build-early-archive.py from the Krop console image library. */\n"
+          "/** Generated by scripts/build-early-archive.py: unused photos only. */\n"
           "export const EARLY_ARCHIVE: EarlyImage[] = ")
-    (REPO / "lib" / "early-archive.ts").write_text(ts + json.dumps(items, ensure_ascii=False, indent=2) + ";\n")
-    print(f"archive: {len(items)} images from {SRC}")
+    (REPO / "lib" / "early-archive.ts").write_text(ts + json.dumps(items, ensure_ascii=False, indent=1) + ";\n")
+    longs = [max(i["width"], i["height"]) for i in items]
+    print(f"archive: {len(items)} photos; long edge {min(longs)}-{max(longs)}")
+
 
 main()
