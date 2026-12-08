@@ -6,22 +6,24 @@ import { t, UI } from "@/lib/ui-strings";
 import { WEB_BUILDS, SAAS_PRODUCTS } from "@/lib/featured";
 import type { PortfolioProject } from "@/lib/portfolio";
 
-export type WorkTab = "web" | "saas";
+export type WorkTab = "web" | "saas" | "early";
 
 const TABS: { id: WorkTab; label: keyof typeof UI }[] = [
   { id: "web", label: "tabWebBuilds" },
   { id: "saas", label: "tabSaas" },
+  { id: "early", label: "tabEarly" },
 ];
 
 export function projectsForWorkTab(tab: WorkTab): PortfolioProject[] {
+  if (tab === "early") return [];
   return tab === "saas" ? SAAS_PRODUCTS : WEB_BUILDS;
 }
 
 function parseTab(search: string, hash: string): WorkTab {
   const query = new URLSearchParams(search).get("tab");
-  if (query === "saas" || query === "web") return query;
+  if (query === "saas" || query === "web" || query === "early") return query;
   const raw = hash.replace(/^#/, "").toLowerCase();
-  if (raw === "saas" || raw === "web") return raw;
+  if (raw === "saas" || raw === "web" || raw === "early") return raw;
   return "web";
 }
 
@@ -73,6 +75,7 @@ export function PortfolioTabs({
   const refs = useRef<Record<WorkTab, HTMLButtonElement | null>>({
     web: null,
     saas: null,
+    early: null,
   });
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -100,16 +103,23 @@ export function PortfolioTabs({
       role="tablist"
       aria-label={t(UI.workTabsAria, locale)}
       onKeyDown={onKeyDown}
-      className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 mb-6 sm:mb-8"
+      className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 mb-6 sm:mb-8 -mx-4 sm:mx-0"
     >
       {TABS.map((item, i) => {
         const active = tab === item.id;
         return (
           <span key={item.id} className="inline-flex items-center gap-2 sm:gap-2.5">
-            {i > 0 && (
-              <span className="text-white/25 text-[0.75rem] select-none" aria-hidden>
-                |
-              </span>
+            {item.id === "early" ? (
+              <span
+                className="mx-1.5 sm:mx-4 h-4 w-px bg-white/20 select-none"
+                aria-hidden
+              />
+            ) : (
+              i > 0 && (
+                <span className="text-white/25 text-[0.75rem] select-none" aria-hidden>
+                  |
+                </span>
+              )
             )}
             <button
               type="button"
@@ -122,13 +132,26 @@ export function PortfolioTabs({
                 refs.current[item.id] = node;
               }}
               onClick={() => onTab(item.id)}
-              className={`px-0.5 py-1 text-[0.8125rem] sm:text-sm tracking-wide min-h-10 inline-flex items-center transition-colors duration-200 focus-visible:outline-none focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4 ${
+              className={`px-0.5 py-1 text-[0.8125rem] sm:text-sm tracking-wide min-h-10 inline-flex items-center transition-colors duration-200 focus-visible:outline-none focus-visible:text-white group/tab ${
                 active
-                  ? "text-white font-medium underline underline-offset-4 decoration-white/70"
+                  ? "text-white font-medium"
                   : "text-white/45 font-medium hover:text-white/80"
               }`}
             >
-              {t(UI[item.label], locale)}
+              <span
+                className={`underline-offset-4 ${
+                  active
+                    ? "underline decoration-white/70"
+                    : "group-focus-visible/tab:underline"
+                }`}
+              >
+                {t(UI[item.label], locale)}
+              </span>
+              {item.id === "early" && (
+                <span className="ml-1.5 text-[0.6875rem] tabular-nums tracking-wide font-normal opacity-60">
+                  {t(UI.tabEarlyYears, locale)}
+                </span>
+              )}
             </button>
           </span>
         );

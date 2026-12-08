@@ -1,10 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect } from "react";
 import { HeroParticles } from "@/components/hero-particles";
 import { SiteNav } from "@/components/site-nav";
 import { CaseStack } from "@/components/case-stack";
 import { WebBuildGroups } from "@/components/web-build-groups";
+
+const EarlyWorks = dynamic(
+  () => import("@/components/early-works").then((m) => m.EarlyWorks),
+  { ssr: false },
+);
 import {
   PortfolioTabs,
   projectsForWorkTab,
@@ -42,7 +48,10 @@ export function LandingPage() {
 
     const hash = window.location.hash.replace("#", "");
     const query = new URLSearchParams(window.location.search).get("tab");
-    if (hash === "saas" || hash === "web" || query === "saas" || query === "web") {
+    if (
+      hash === "saas" || hash === "web" || hash === "early" ||
+      query === "saas" || query === "web" || query === "early"
+    ) {
       requestAnimationFrame(() => {
         document.getElementById("portfolio")?.scrollIntoView({ block: "start" });
       });
@@ -102,6 +111,8 @@ export function LandingPage() {
           >
             {tab === "saas" ? (
               <CaseStack key="saas" projects={projects} mode="open" />
+            ) : tab === "early" ? (
+              <EarlyWorks key="early" />
             ) : (
               <WebBuildGroups />
             )}
