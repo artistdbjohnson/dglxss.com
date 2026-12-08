@@ -80,7 +80,7 @@ export function EarlyLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${t(UI.viewerAria, locale)} — ${title}`}
-      className="early-lightbox fixed inset-0 z-[100] flex flex-col bg-black/95 text-white"
+      className="early-lightbox fixed inset-0 z-[100] flex flex-col bg-black text-white"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
